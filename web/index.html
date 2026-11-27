@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Susun lembar dokumentasi foto A4 dan unduh PDF dari perangkatmu.">
+  <title>LembarLensa · Penyusun lembar foto</title>
+  <link rel="stylesheet" href="/ui/style.css">
+  <script src="/ui/editor.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Lompat ke editor</a>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <div class="brand"><span class="brand-icon" aria-hidden="true"></span>Lembar<span>Lensa</span></div>
+      <span class="masthead-detail">Penyusun lembar foto</span>
+      <span class="local">Proyek lokal</span>
+    </div>
+  </header>
+  <main id="main" class="shell">
+    <div class="project-head">
+      <div>
+        <h1 id="heading">Dokumentasi foto</h1>
+        <p id="summary">Susun foto atau tangkapan layar menjadi PDF A4.</p>
+      </div>
+      <button type="button" id="export" class="primary" disabled>Unduh PDF</button>
+    </div>
+    <p id="status" class="status" role="status" aria-live="polite">Membuka proyek…</p>
+    <section class="workspace" aria-label="Editor dan pratinjau">
+      <div class="controls">
+        <section class="sheet-settings" aria-labelledby="settings-title">
+          <h2 id="settings-title">Pengaturan lembar</h2>
+          <form id="settings">
+            <label for="sheet-title">Judul PDF</label>
+            <input id="sheet-title" maxlength="65" required>
+            <div class="settings-actions">
+              <div>
+                <label for="density">Susunan per halaman</label>
+                <select id="density">
+                  <option value="2">2 × 2 · lebih besar</option>
+                  <option value="3">3 × 3 · lebih ringkas</option>
+                </select>
+              </div>
+              <button type="submit" id="save-settings">Terapkan</button>
+            </div>
+          </form>
+        </section>
+        <section class="photo-editor" aria-labelledby="photos-title">
+          <div class="section-head">
+            <h2 id="photos-title">Foto</h2>
+            <span id="photo-count">0 / 36</span>
+          </div>
+          <div class="photo-actions">
+            <button type="button" id="add" class="secondary">+ Tambah foto</button>
+            <button type="button" id="demo" class="quiet">Muat contoh</button>
+          </div>
+          <input type="file" id="files" accept=".jpg,.jpeg,.png,image/jpeg,image/png" multiple hidden>
+          <p id="photo-empty" class="note">Pilih beberapa JPG atau PNG sekaligus. Gunakan contoh untuk mencoba tata letak.</p>
+          <ol id="photos" class="photo-list" aria-label="Urutan foto"></ol>
+          <form id="photo-detail" hidden>
+            <label for="caption">Keterangan foto terpilih</label>
+            <div class="caption-row">
+              <input id="caption" maxlength="64">
+              <button type="submit" id="save-caption">Simpan</button>
+            </div>
+            <div class="selected-actions">
+              <button type="button" id="up" class="quiet">↑ Naik</button>
+              <button type="button" id="down" class="quiet">↓ Turun</button>
+              <button type="button" id="remove" class="quiet danger">Hapus foto</button>
+            </div>
+          </form>
+        </section>
+      </div>
+      <section class="preview" aria-labelledby="preview-title">
+        <header class="preview-head">
+          <div>
+            <h2 id="preview-title">Pratinjau A4</h2>
+            <span class="preview-detail">210 × 297 mm</span>
+          </div>
+          <nav aria-label="Halaman pratinjau" class="page-controls">
+            <button type="button" id="prev" aria-label="Halaman sebelumnya" disabled>‹</button>
+            <span id="page-counter">Belum ada halaman</span>
+            <button type="button" id="next" aria-label="Halaman berikutnya" disabled>›</button>
+          </nav>
+        </header>
+        <div class="print-stage">
+          <div id="paper" class="paper" aria-label="Isi halaman PDF">
+            <div class="paper-empty"><strong>Belum ada foto</strong><span>Tambahkan foto untuk melihat susunannya.</span></div>
+          </div>
+        </div>
+      </section>
+    </section>
+    <footer class="app-footer">Foto dan proyek tersimpan di perangkat ini. Nama dan urutan foto pada pratinjau menjadi acuan PDF.</footer>
+  </main>
+</body>
+</html>
